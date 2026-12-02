@@ -23,43 +23,27 @@
    * @selector .fs-tabs-tab_mobile.fs-tabs-enabled
    */
   /**
-   * Enabled state styles for tab content panels
-   * @selector .fs-tabs-content.fs-tabs-enabled
-   */
-  /**
-   * Active state for visible tab content panel
-   * @selector .fs-tabs-content.fs-tabs-active
+   * Hidden state for inactive tab content panels; active panels keep their own display
+   * @selector .fs-tabs-content.fs-tabs-enabled:not(.fs-tabs-active)
    */
   /**
    * Mobile-specific appearance reset for generated mobile tab button
    * @selector .fs-tabs-tab_mobile.fs-tabs-mobile
    */
   /**
-   * Hidden state for desktop tabs and inactive mobile controls in mobile mode
+   * Hidden state for desktop tabs in mobile mode, and for mobile tabs outside it
    * @selector .fs-tabs-tab.fs-tabs-mobile
-   * @selector .fs-tabs-tab_mobile
-   * @selector .fs-tabs-tab_mobile.fs-tabs-active
-   */
-  /**
-   * Visible state for mobile tab controls in mobile mode
-   * @selector .fs-tabs-tab_mobile.fs-tabs-mobile
-   * @selector .fs-tabs-tab_mobile.fs-tabs-mobile.fs-tabs-active
+   * @selector .fs-tabs-tab_mobile:not(.fs-tabs-mobile)
    */
 }
 
 .fs-tabs-tab.fs-tabs-enabled,
 .fs-tabs-tab_mobile.fs-tabs-enabled {
-  box-sizing: border-box;
   cursor: pointer;
 }
 
-.fs-tabs-content.fs-tabs-enabled {
-  box-sizing: border-box;
+.fs-tabs-content.fs-tabs-enabled:not(.fs-tabs-active) {
   display: none;
-}
-
-.fs-tabs-content.fs-tabs-active {
-  display: block;
 }
 
 .fs-tabs-tab_mobile.fs-tabs-mobile {
@@ -67,12 +51,6 @@
 }
 
 .fs-tabs-tab.fs-tabs-mobile,
-.fs-tabs-tab_mobile,
-.fs-tabs-tab_mobile.fs-tabs-active {
+.fs-tabs-tab_mobile:not(.fs-tabs-mobile) {
   display: none;
-}
-
-.fs-tabs-tab_mobile.fs-tabs-mobile,
-.fs-tabs-tab_mobile.fs-tabs-mobile.fs-tabs-active {
-  display: block;
 }

@@ -29,6 +29,7 @@ Simple element classname swapping.
 * [Basic](#demo-basic)
 * [Accordion](#demo-accordion)
 * [Linked](#demo-linked)
+* [Responsive](#demo-responsive)
 
 </div>
 
@@ -287,6 +288,136 @@ Utils.ready(() => {
 
 .fs-swap-active::after {
   content: ' (Active)';
+}
+```
+
+</figure>
+
+
+### Responsive {#demo-responsive}
+
+Set `maxWidth` (or `minWidth`) to enable Swap only at some viewport widths. At 600px and narrower these sections collapse into an accordion; wider, Swap is disabled, every section shows, and the `swap:enable` and `swap:disable` events turn the buttons on and off. Resize the preview, or open it in CodePen, to see it switch.
+
+<figure class="demo js-editor" markdown="1">
+
+```html
+<h2 class="heading">
+  <button type="button" class="handle js-swap" disabled
+    data-swap-target="#section_1"
+    data-swap-group="#sections"
+  >
+    Section One
+  </button>
+</h2>
+<div id="section_1" class="target">
+  Section One content.
+</div>
+<h2 class="heading">
+  <button type="button" class="handle js-swap" disabled
+    data-swap-target="#section_2"
+    data-swap-group="#sections"
+  >
+    Section Two
+  </button>
+</h2>
+<div id="section_2" class="target">
+  Section Two content.
+</div>
+<h2 class="heading">
+  <button type="button" class="handle js-swap" disabled
+    data-swap-target="#section_3"
+    data-swap-group="#sections"
+  >
+    Section Three
+  </button>
+</h2>
+<div id="section_3" class="target">
+  Section Three content.
+</div>
+```
+
+```js
+import { Swap, Utils } from 'formstone';
+
+Utils.ready(() => {
+  let handles = Utils.select('.js-swap');
+
+  // The buttons only do something while Swap is enabled
+  Utils.on(handles, 'swap:enable', (e) => {
+    e.currentTarget.disabled = false;
+  });
+
+  Utils.on(handles, 'swap:disable', (e) => {
+    e.currentTarget.disabled = true;
+  });
+
+  Swap.construct('.js-swap', {
+    aria: true,
+    collapse: true,
+    maxWidth: '600px',
+  });
+});
+```
+
+```css
+body {
+  padding: 20px 10vw;
+}
+
+.heading {
+  font-size: inherit;
+  margin: 0;
+}
+
+.handle {
+  background: var(--color-blue);
+  border: var(--border-size) solid var(--color-black);
+  border-radius: var(--border-size);
+  color: var(--color-black);
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-weight: bold;
+  margin: 20px 0 0;
+  padding: 20px;
+  text-align: left;
+  width: 100%;
+}
+
+.handle.fs-swap-active {
+  background: var(--color-yellow);
+}
+
+.handle.fs-swap-enabled::after {
+  content: ' +' / '';
+}
+
+.handle.fs-swap-active::after {
+  content: ' −' / '';
+}
+
+/* Wider than 600px: a plain heading */
+.handle:disabled {
+  background: none;
+  border-color: transparent;
+  cursor: default;
+  padding: 0;
+}
+
+.target {
+  background: var(--color-gray-10);
+  border: var(--border-size) solid var(--color-black);
+  border-radius: var(--border-size);
+  margin: 10px 0 0;
+  padding: 20px;
+}
+
+.target.fs-swap-enabled {
+  display: none;
+}
+
+.target.fs-swap-active {
+  display: block;
 }
 ```
 

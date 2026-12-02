@@ -21,25 +21,15 @@
    */
   &-tab&-enabled,
   &-tab_mobile&-enabled {
-    box-sizing: border-box;
     cursor: pointer;
   }
 
   /**
-   * Enabled state styles for tab content panels
-   * @selector .fs-tabs-content.fs-tabs-enabled
+   * Hidden state for inactive tab content panels; active panels keep their own display
+   * @selector .fs-tabs-content.fs-tabs-enabled:not(.fs-tabs-active)
    */
-  &-content&-enabled {
-    box-sizing: border-box;
+  &-content&-enabled:not(&-active) {
     display: none;
-  }
-
-  /**
-   * Active state for visible tab content panel
-   * @selector .fs-tabs-content.fs-tabs-active
-   */
-  &-content&-active {
-    display: block;
   }
 
   //
@@ -53,24 +43,12 @@
   }
 
   /**
-   * Hidden state for desktop tabs and inactive mobile controls in mobile mode
+   * Hidden state for desktop tabs in mobile mode, and for mobile tabs outside it
    * @selector .fs-tabs-tab.fs-tabs-mobile
-   * @selector .fs-tabs-tab_mobile
-   * @selector .fs-tabs-tab_mobile.fs-tabs-active
+   * @selector .fs-tabs-tab_mobile:not(.fs-tabs-mobile)
    */
   &-tab&-mobile,
-  &-tab_mobile,
-  &-tab_mobile&-active {
+  &-tab_mobile:not(&-mobile) {
     display: none;
-  }
-
-  /**
-   * Visible state for mobile tab controls in mobile mode
-   * @selector .fs-tabs-tab_mobile.fs-tabs-mobile
-   * @selector .fs-tabs-tab_mobile.fs-tabs-mobile.fs-tabs-active
-   */
-  &-tab_mobile&-mobile,
-  &-tab_mobile&-mobile&-active {
-    display: block;
   }
 }

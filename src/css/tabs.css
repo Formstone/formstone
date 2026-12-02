@@ -3,17 +3,11 @@
 
 .fs-tabs-tab.fs-tabs-enabled,
 .fs-tabs-tab_mobile.fs-tabs-enabled {
-  box-sizing: border-box;
   cursor: pointer;
 }
 
-.fs-tabs-content.fs-tabs-enabled {
-  box-sizing: border-box;
+.fs-tabs-content.fs-tabs-enabled:not(.fs-tabs-active) {
   display: none;
-}
-
-.fs-tabs-content.fs-tabs-active {
-  display: block;
 }
 
 .fs-tabs-tab_mobile.fs-tabs-mobile {
@@ -21,12 +15,6 @@
 }
 
 .fs-tabs-tab.fs-tabs-mobile,
-.fs-tabs-tab_mobile,
-.fs-tabs-tab_mobile.fs-tabs-active {
+.fs-tabs-tab_mobile:not(.fs-tabs-mobile) {
   display: none;
-}
-
-.fs-tabs-tab_mobile.fs-tabs-mobile,
-.fs-tabs-tab_mobile.fs-tabs-mobile.fs-tabs-active {
-  display: block;
 }

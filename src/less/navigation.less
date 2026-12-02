@@ -18,6 +18,13 @@
 @fs-navigation-offscreen-width: 80vw;
 
 /**
+ * Height of offscreen navigation panels; the extra 60px covers mobile browser toolbars
+ * @type {length}
+ * @default calc(100vh + 60px)
+ */
+@fs-navigation-offscreen-height: ~"calc(100vh + 60px)";
+
+/**
  * Base z-index for offscreen navigation
  * @type {number}
  * @default 0
@@ -84,7 +91,6 @@
  * @modifier .fs-navigation-animated - Applied when transitions are enabled
  */
 .fs-navigation {
-  box-sizing: border-box;
 
   &,
   &-content {
@@ -98,6 +104,11 @@
      * @type {length}
      */
     --fs-navigation-offscreen-width: @fs-navigation-offscreen-width;
+    /**
+     * Offscreen panel height
+     * @type {length}
+     */
+    --fs-navigation-offscreen-height: @fs-navigation-offscreen-height;
     /**
      * Offscreen panel z-index
      * @type {number}
@@ -161,15 +172,13 @@
   }
 
   /**
-   * Handle styles for enabled toggle mode
-   * @selector .fs-navigation-toggle-handle.fs-navigation-enabled
+   * Handle styles for every enabled mode
+   * @selector .fs-navigation-handle.fs-navigation-enabled
    */
-  &-toggle-handle&-enabled {
-    width: 100%;
-
+  &-handle&-enabled {
     cursor: pointer;
-    display: block;
   }
+
 
   /**
    * Base offscreen panel styles for push, reveal, and overlay modes
@@ -182,14 +191,14 @@
   &-reveal-nav&-enabled,
   &-overlay-nav&-enabled {
     width: var(--fs-navigation-offscreen-width);
-    height: calc(100vh + 60px);
+    height: var(--fs-navigation-offscreen-height);
 
     position: fixed;
     top: 0;
 
     background: var(--fs-navigation-offscreen-background);
-    display: block;
-    overflow-y: scroll;
+    box-sizing: border-box;
+    overflow-y: auto;
     visibility: hidden;
 
     overscroll-behavior: contain;
@@ -299,17 +308,6 @@
   }
 
   /**
-   * Handle styles for enabled push and overlay modes
-   * @selector .fs-navigation-push-handle.fs-navigation-enabled
-   * @selector .fs-navigation-overlay-handle.fs-navigation-enabled
-   */
-  &-push-handle&-enabled,
-  &-overlay-handle&-enabled {
-    cursor: pointer;
-    display: block;
-  }
-
-  /**
    * Overlay mode backdrop layer
    * @selector .fs-navigation-overlay-content:before
    */
@@ -326,7 +324,7 @@
     content: '';
     display: block;
     opacity: 0;
-    overflow-y: scroll;
+    overflow-y: auto;
     overscroll-behavior: contain;
     transition:
       background var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing),
@@ -353,9 +351,6 @@
   &-push-content&-enabled {
     position: relative;
     z-index: var(--fs-navigation-push-content-zindex);
-
-    display: block;
-    transform: translate3d(0, 0, 0);
   }
 
   /**

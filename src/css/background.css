@@ -10,12 +10,6 @@
   }
 }
 
-.fs-background,
-.fs-background-container,
-.fs-background-media {
-  transition: none;
-}
-
 .fs-background-container {
   display: grid;
   grid-template-areas: 'fs-background-stack';

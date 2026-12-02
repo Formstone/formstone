@@ -76,13 +76,19 @@ test.describe('Lightbox', () => {
     await page.waitForTimeout(150);
     expect(await state()).toMatchObject({ open: true, active: 0 });
 
-    // Mouse swipe to the next item
+    // Element content stays selectable
+    await page.mouse.click(txt.x, txt.y, { clickCount: 3 });
+    expect(await page.evaluate(() => getSelection().toString().trim())).not.toBe('');
+    expect(await state()).toMatchObject({ open: true, active: 0 });
+
+    // Mouse swipe to the next item, starting on text, leaves no selection behind
     await page.mouse.move(txt.x + 100, txt.y);
     await page.mouse.down();
     await page.mouse.move(txt.x - 150, txt.y, { steps: 10 });
     await page.mouse.up();
     await page.waitForTimeout(500);
     expect(await state()).toMatchObject({ open: true, active: 1 });
+    expect(await page.evaluate(() => getSelection().toString())).toBe('');
 
     let btn2 = await rect('.fs-lightbox-active #btn2');
 

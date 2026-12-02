@@ -131,6 +131,48 @@
 @fs-lightbox-button-color: #fff;
 
 /**
+ * @type {number}
+ * @default 40px
+ * @description Control button (close, zoom, next, previous) size
+ */
+@fs-lightbox-button-size: 40px;
+
+/**
+ * @type {number}
+ * @default 28px
+ * @description Zoom and next/previous button icon width
+ */
+@fs-lightbox-button-icon-size: 28px;
+
+/**
+ * @type {number}
+ * @default 30px
+ * @description Close button icon width
+ */
+@fs-lightbox-close-icon-size: 30px;
+
+/**
+ * @type {number}
+ * @default 1200px
+ * @description Maximum width of video embeds
+ */
+@fs-lightbox-video-max-width: 1200px;
+
+/**
+ * @type {number}
+ * @default 200px
+ * @description Minimum width of images
+ */
+@fs-lightbox-image-min-width: 200px;
+
+/**
+ * @type {color}
+ * @default #000
+ * @description Background color behind video and iframe embeds
+ */
+@fs-lightbox-embed-background: #000;
+
+/**
  * Locks background scrolling while a lightbox is open
  * @selector html:has(.fs-lightbox[open])
  */
@@ -220,6 +262,28 @@ html:has(.fs-lightbox[open]) {
   /** @property {color} --fs-lightbox-button-color - Control button icon/text color */
   --fs-lightbox-button-color: @fs-lightbox-button-color;
 
+  /** @property {length} --fs-lightbox-button-size - Control button size */
+  --fs-lightbox-button-size: @fs-lightbox-button-size;
+
+  /** @property {length} --fs-lightbox-button-icon-size - Zoom and next/previous button icon width */
+  --fs-lightbox-button-icon-size: @fs-lightbox-button-icon-size;
+
+  /** @property {length} --fs-lightbox-close-icon-size - Close button icon width */
+  --fs-lightbox-close-icon-size: @fs-lightbox-close-icon-size;
+
+  /**
+   * CSS Custom Properties - Media
+   */
+
+  /** @property {length} --fs-lightbox-video-max-width - Maximum width of video embeds */
+  --fs-lightbox-video-max-width: @fs-lightbox-video-max-width;
+
+  /** @property {length} --fs-lightbox-image-min-width - Minimum width of images */
+  --fs-lightbox-image-min-width: @fs-lightbox-image-min-width;
+
+  /** @property {color} --fs-lightbox-embed-background - Background color behind video and iframe embeds */
+  --fs-lightbox-embed-background: @fs-lightbox-embed-background;
+
   /**
    * Accessibility - Reduced Motion
    * Disables all animations when user prefers reduced motion
@@ -266,7 +330,20 @@ html:has(.fs-lightbox[open]) {
   //
 
   &,
-  & * {
+  &-container,
+  &-item,
+  &-wrap,
+  &-media,
+  &-video,
+  &-video iframe,
+  &-iframe,
+  &-iframe iframe,
+  &-element,
+  &-details,
+  &-close,
+  &-zoom,
+  &-control,
+  &-loading {
     box-sizing: border-box;
   }
 
@@ -330,17 +407,16 @@ html:has(.fs-lightbox[open]) {
     position: absolute;
     inset: 0;
     z-index: 1;
-
-    user-select: none;
   }
 
   /**
    * @modifier .fs-lightbox-touching
    * @description Applied to container during active touch/pointer drag. Changes cursor to
-   * grabbing state.
+   * grabbing state and stops the drag from selecting text.
    */
   &-container&-touching {
     cursor: grabbing;
+    user-select: none;
   }
 
   //
@@ -454,7 +530,9 @@ html:has(.fs-lightbox[open]) {
    * @description Video media type modifier. Sets max-width and allows growth for responsive embed.
    */
   &-media_video {
-    max-width: 1200px;
+    max-width: var(--fs-lightbox-video-max-width);
+
+    user-select: none;
 
     flex-grow: 1;
   }
@@ -478,7 +556,7 @@ html:has(.fs-lightbox[open]) {
       height: auto;
       width: auto;
 
-      min-width: 200px;
+      min-width: var(--fs-lightbox-image-min-width);
 
       max-height: 100%;
       max-width: 100%;
@@ -528,7 +606,7 @@ html:has(.fs-lightbox[open]) {
 
       width: 100%;
 
-      background: #000;
+      background: var(--fs-lightbox-embed-background);
     }
   }
 
@@ -542,7 +620,7 @@ html:has(.fs-lightbox[open]) {
       height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
       width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
 
-      background: #000;
+      background: var(--fs-lightbox-embed-background);
     }
   }
 
@@ -629,8 +707,8 @@ html:has(.fs-lightbox[open]) {
     align-items: center;
     justify-content: center;
 
-    height: 40px;
-    width: 40px;
+    height: var(--fs-lightbox-button-size);
+    width: var(--fs-lightbox-button-size);
 
     position: absolute;
     top: env(safe-area-inset-top, 0px);
@@ -646,7 +724,7 @@ html:has(.fs-lightbox[open]) {
     padding: 0;
 
     svg {
-      width: 30px;
+      width: var(--fs-lightbox-close-icon-size);
     }
   }
 
@@ -666,8 +744,8 @@ html:has(.fs-lightbox[open]) {
     align-items: center;
     justify-content: center;
 
-    height: 40px;
-    width: 40px;
+    height: var(--fs-lightbox-button-size);
+    width: var(--fs-lightbox-button-size);
 
     position: absolute;
     top: env(safe-area-inset-top, 0px);
@@ -687,7 +765,7 @@ html:has(.fs-lightbox[open]) {
      * @description Zoom in button, left of the close button.
      */
     &_in {
-      right: calc(env(safe-area-inset-right, 0px) + 40px);
+      right: calc(env(safe-area-inset-right, 0px) + var(--fs-lightbox-button-size));
     }
 
     /**
@@ -695,11 +773,11 @@ html:has(.fs-lightbox[open]) {
      * @description Zoom out button, left of the zoom in button.
      */
     &_out {
-      right: calc(env(safe-area-inset-right, 0px) + 80px);
+      right: calc(env(safe-area-inset-right, 0px) + var(--fs-lightbox-button-size) * 2);
     }
 
     svg {
-      width: 28px;
+      width: var(--fs-lightbox-button-icon-size);
     }
   }
 
@@ -729,8 +807,8 @@ html:has(.fs-lightbox[open]) {
     align-items: center;
     justify-content: center;
 
-    height: 40px;
-    width: 40px;
+    height: var(--fs-lightbox-button-size);
+    width: var(--fs-lightbox-button-size);
 
     position: absolute;
     top: env(safe-area-inset-top, 0px);
@@ -768,7 +846,7 @@ html:has(.fs-lightbox[open]) {
     }
 
     svg {
-      width: 28px;
+      width: var(--fs-lightbox-button-icon-size);
     }
   }
 

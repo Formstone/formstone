@@ -2,6 +2,11 @@
 
 <!-- -->
 
+### 2.4.2
+
+* Removed overly-opinionated styles
+* Updated demos and docs
+
 ### 2.4.1
 
 * Fixed accessibleName utility method issues
