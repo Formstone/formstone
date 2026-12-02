@@ -30,7 +30,7 @@ Simple cookie management.
 
 ### Basic {#demo-basic}
 
-Create, read, and remove cookies. Cookies are no longer support in CodePen embeds, but the following will work in your browser's console. Feel free to play around there.
+Create, read, and remove cookies. Cookies are no longer supported in CodePen embeds, but the following will work in your browser's console. Feel free to play around there.
 
 <figure class="example js-example" markdown="1">
 ```js

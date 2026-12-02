@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { phases, result } from './helpers.js';
+import { phases, ready, result } from './helpers.js';
 
 test.describe('Lifecycle', () => {
   for (let reducedMotion of ['no-preference', 'reduce']) {
@@ -95,6 +95,30 @@ test.describe('Utils', () => {
     expect(r.U3_onHTMLCollection).toBe(1);
     expect(r.U4_triggerDetails).toEqual([0, false, '', null, null, { a: 1 }]);
     expect(r.U4_setAttrFalseyRemoves).toEqual([false, false]);
+  });
+
+  test('accessibleName() matches the names Chrome computes', async ({ page }) => {
+    await ready(page, 'utils-accessible-name.html');
+
+    let ours = await page.evaluate(() => window.names);
+    let expected = await page.$$eval('#cases a', (links) => links.map((a) => a.dataset.expect));
+
+    // Chrome's own accessible names, from the accessibility tree
+    let cdp = await page.context().newCDPSession(page);
+    let { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    let { root } = await cdp.send('DOM.getDocument', { depth: -1 });
+    let { nodeIds } = await cdp.send('DOM.querySelectorAll', { nodeId: root.nodeId, selector: '#cases a' });
+    let chrome = [];
+
+    for (let nodeId of nodeIds) {
+      let { node } = await cdp.send('DOM.describeNode', { nodeId });
+      let ax = nodes.find((n) => n.backendDOMNodeId === node.backendNodeId);
+
+      chrome.push(ax && ax.name ? ax.name.value.replace(/\s+/g, ' ').trim() : '');
+    }
+
+    expect(chrome).toEqual(expected);
+    expect(ours).toEqual(expected);
   });
 });
 

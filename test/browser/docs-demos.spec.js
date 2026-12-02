@@ -48,6 +48,8 @@ let interactions = {
     await expect(page.locator('#toggle-handle')).toHaveAttribute('aria-expanded', 'true');
   },
   'navigation › Overlay': async (page) => {
+    await expect(page.locator('.js-navigation').first()).toHaveAttribute('aria-label', 'Left Menu');
+    await expect(page.locator('.js-navigation').last()).toHaveAttribute('aria-label', 'Right Menu');
     await page.locator('#overlay-left-handle').click();
     await expect(page.locator('.js-navigation').first()).toBeVisible();
     expect(await page.locator('#overlay-content').evaluate((el) => el.inert)).toBe(true);
@@ -61,6 +63,18 @@ let interactions = {
     await page.locator('#reveal-right-handle').click();
     await page.waitForTimeout(400);
     expect(await page.locator('#reveal-content').evaluate((el) => getComputedStyle(el).transform)).not.toBe('none');
+  },
+  'swap › Accordion': async (page) => {
+    let handles = page.locator('.js-swap');
+    await expect(handles.first()).toHaveAttribute('aria-controls', 'swap_1');
+    await expect(handles.first()).toHaveAttribute('aria-expanded', 'false');
+    await handles.first().click();
+    await expect(handles.first()).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#swap_1')).toBeVisible();
+    await handles.nth(1).click();
+    await expect(handles.first()).toHaveAttribute('aria-expanded', 'false');
+    await expect(handles.nth(1)).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#swap_1')).toBeHidden();
   },
   'mediaquery › Basic': async (page) => {
     await page.setViewportSize({ width: 1000, height: 600 });

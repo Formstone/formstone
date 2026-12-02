@@ -670,7 +670,7 @@ Gets an attribute value from an element.
 
 ### .accessibleName() {#method-accessiblename}
 
-Returns an element's accessible name, approximately: the text of its `aria-labelledby` targets, else its `aria-label`, else its text and image `alt` content (skipping `aria-hidden="true"` subtrees), else its `title`. Whitespace is collapsed. Used by Lightbox and Modal to decide whether a trigger needs a fallback label.
+Returns an element's accessible name, approximately: the text of its `aria-labelledby` targets, else its `aria-label`, else its content, else its `title`. Content is text, image `alt` and inline SVG names (an SVG's `aria-labelledby` or `aria-label`, else its own `<title>`; never `<desc>` or `<text>`). Elements with `aria-hidden="true"` or `hidden`, and `<style>`, `<script>` and `<template>`, are skipped. Whitespace is collapsed. CSS such as `display: none` isn't checked. Used by Lightbox and Modal to decide whether a trigger needs a fallback label.
 
 #### Parameters
 

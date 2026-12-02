@@ -102,48 +102,39 @@ Utils.ready(() => {
 
 ### Accordion {#demo-accordion}
 
-Swap classes on a group of elements.
+Swap classes on a group of elements. Use `<button>` handles and set `aria` so each handle exposes `aria-controls` and `aria-expanded` (see [Accessibility](#accessibility)).
 
 <figure class="demo js-editor" markdown="1">
 
 ```html
-<a href="#swap_1" class="handle js-swap"
+<button type="button" class="handle js-swap"
   data-swap-target="#swap_1"
   data-swap-group="#group_1"
-  data-swap-options='{
-  "collapse": true
-}'
 >
   Handle Element 1
-</a>
+</button>
 
 <div id="swap_1" class="target">
   Target Element 1
 </div>
 
-<a href="#swap_2" class="handle js-swap"
+<button type="button" class="handle js-swap"
   data-swap-target="#swap_2"
   data-swap-group="#group_1"
-  data-swap-options='{
-  "collapse": true
-}'
 >
   Handle Element 2
-</a>
+</button>
 
 <div id="swap_2" class="target">
   Target Element 2
 </div>
 
-<a href="#swap_3" class="handle js-swap"
+<button type="button" class="handle js-swap"
   data-swap-target="#swap_3"
   data-swap-group="#group_1"
-  data-swap-options='{
-  "collapse": true
-}'
 >
   Handle Element 3
-</a>
+</button>
 
 <div id="swap_3" class="target">
   Target Element 3
@@ -154,7 +145,10 @@ Swap classes on a group of elements.
 import { Swap, Utils } from 'formstone';
 
 Utils.ready(() => {
-  Swap.construct('.js-swap');
+  Swap.construct('.js-swap', {
+    aria: true,
+    collapse: true,
+  });
 });
 ```
 
@@ -175,6 +169,9 @@ Utils.ready(() => {
 
 .handle {
   background: var(--color-blue);
+  cursor: pointer;
+  font: inherit;
+  width: calc(100% - 20vw);
 }
 
 .handle.fs-swap-active {

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body>
+<span id="lbl">Labelled by</span>
+<div id="cases">
+  <a href="#x" data-expect="Plain text">Plain text</a>
+  <a href="#x" data-expect="Visually hidden"><span style="position:absolute;clip:rect(0 0 0 0)">Visually hidden</span></a>
+  <a href="#x" data-expect="Labelled by" aria-labelledby="lbl" aria-label="Ignored">Ignored</a>
+  <a href="#x" data-expect="Aria label" aria-label="Aria label">Ignored</a>
+  <a href="#x" data-expect="A pear"><img src="/test/fixtures/assets/img.svg" alt="A pear" width="10"></a>
+  <a href="#x" data-expect=""><img src="/test/fixtures/assets/img.svg" alt="" width="10"></a>
+  <a href="#x" data-expect="Visible"><img src="/test/fixtures/assets/img.svg" alt="Hidden alt" aria-hidden="true" width="10">Visible</a>
+  <a href="#x" data-expect="Close"><svg width="10" height="10"><title>Close</title><path d="M0 0h10v10z"/></svg></a>
+  <a href="#x" data-expect="Close"><svg width="10" height="10"><title>Close</title><desc>An X shape</desc><text>X</text></svg></a>
+  <a href="#x" data-expect="Zoom"><svg role="img" aria-label="Zoom" width="10" height="10"><title>Ignored</title></svg></a>
+  <a href="#x" data-expect=""><svg aria-hidden="true" width="10" height="10"><title>Hidden</title></svg></a>
+  <a href="#x" data-expect=""><svg width="10" height="10"><path d="M0 0h10v10z"/></svg></a>
+  <a href="#x" data-expect="Arrow Next"><svg width="10" height="10"><title>Arrow</title></svg><span hidden>Hidden</span> Next</a>
+  <a href="#x" data-expect="Text"><style>.x { color: red; }</style><template>Template</template>Text</a>
+  <a href="#x" data-expect="Title attribute" title="Title attribute"><svg width="10" height="10"></svg></a>
+  <a href="#x" data-expect="Close menu"><svg width="10" height="10"><title>Close</title></svg> menu</a>
+</div>
+<script type="module">
+import { accessibleName } from '/src/js/utils.js';
+window.names = Array.from(document.querySelectorAll('#cases a')).map((a) => accessibleName(a));
+window.T_READY = true;
+</script></body></html>

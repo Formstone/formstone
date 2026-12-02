@@ -2,6 +2,10 @@
 
 <!-- -->
 
+### 2.4.1
+
+* Fixed accessibleName utility method issues
+
 ### 2.4.0
 
 * Added aria option to Swap

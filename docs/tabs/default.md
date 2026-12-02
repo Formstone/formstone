@@ -125,27 +125,6 @@ body {
 
 </figure>
 
-<!-- LOCAL STYLES -->
-
-<style>
-  .demo playground-preview {
-    height: 360px;
-  }
-
-  @media (min-width: 550px) {
-
-    .demo playground-preview {
-      height: 260px;
-    }
-  }
-
-  .demo.fs-swap-active playground-preview {
-    aspect-ratio: unset;
-    height: 70vh;
-  }
-</style>
-
-
 <hr class="divider">
 
 <div class="docs" markdown="1">

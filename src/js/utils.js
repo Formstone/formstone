@@ -455,8 +455,10 @@ export function getAttr(target, attr) {
 
 /**
  * Returns an element's accessible name, approximately: the text of its `aria-labelledby` targets,
- * else its `aria-label`, else its text and image `alt` content (skipping `aria-hidden` subtrees),
- * else its `title`. Whitespace is collapsed.
+ * else its `aria-label`, else its content, else its `title`. Content is text, image `alt` and inline
+ * SVG names (their labels, else their own `<title>`), skipping `aria-hidden` and `hidden` elements,
+ * `<style>`, `<script>` and `<template>`. Whitespace is collapsed. CSS (such as `display: none`) is
+ * not checked.
  * @param {Element} target - The target element
  * @returns {string} The accessible name, or an empty string if there is none
  * @example
@@ -465,21 +467,19 @@ export function getAttr(target, attr) {
 export function accessibleName(target) {
   let clean = (text) => (text || '').replace(/\s+/g, ' ').trim();
 
-  let ids = clean(getAttr(target, 'aria-labelledby'));
+  // aria-labelledby, else aria-label
+  let labelOf = (el) => {
+    let ids = clean(getAttr(el, 'aria-labelledby'));
+    let text = ids ? clean(ids.split(' ').map((id) => {
+      let labelEl = document.getElementById(id);
 
-  if (ids) {
-    let text = clean(ids.split(' ').map((id) => {
-      let el = document.getElementById(id);
+      return labelEl ? labelEl.textContent : '';
+    }).join(' ')) : '';
 
-      return el ? el.textContent : '';
-    }).join(' '));
+    return text || clean(getAttr(el, 'aria-label'));
+  };
 
-    if (text) {
-      return text;
-    }
-  }
-
-  let label = clean(getAttr(target, 'aria-label'));
+  let label = labelOf(target);
 
   if (label) {
     return label;
@@ -490,12 +490,28 @@ export function accessibleName(target) {
     iterate(node.childNodes, (child) => {
       if (child.nodeType === 3) {
         parts.push(child.textContent);
-      } else if (child.nodeType === 1 && getAttr(child, 'aria-hidden') !== 'true') {
-        if (child.tagName === 'IMG') {
-          parts.push(` ${getAttr(child, 'alt') || ''} `);
-        } else {
-          walk(child);
-        }
+
+        return;
+      }
+
+      // Never rendered, so never part of a name
+      if (
+        child.nodeType !== 1 ||
+        getAttr(child, 'aria-hidden') === 'true' ||
+        hasAttr(child, 'hidden') || ['style', 'script', 'template'].includes(child.localName)
+      ) {
+        return;
+      }
+
+      if (child.localName === 'img') {
+        parts.push(` ${getAttr(child, 'alt') || ''} `);
+      } else if (child.localName === 'svg') {
+        // Named as a unit: its labels, else its own <title> (never <desc> or <text>)
+        let title = Array.from(child.children).find((el) => el.localName === 'title');
+
+        parts.push(` ${labelOf(child) || (title ? title.textContent : '')} `);
+      } else {
+        walk(child);
       }
     });
   };

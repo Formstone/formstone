@@ -135,7 +135,7 @@ The navigation slides in over the page content. While open, the rest of the page
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#overlay-left-handle"
   data-navigation-content="#overlay-content"
-  data-navigation-options='{"gravity":"left"}'
+  data-navigation-options='{"gravity":"left","label":"Left Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
@@ -145,7 +145,7 @@ The navigation slides in over the page content. While open, the rest of the page
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#overlay-right-handle"
   data-navigation-content="#overlay-content"
-  data-navigation-options='{"gravity":"right"}'
+  data-navigation-options='{"gravity":"right","label":"Right Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
@@ -233,7 +233,7 @@ The navigation slides in and pushes the page content aside.
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#push-left-handle"
   data-navigation-content="#push-content"
-  data-navigation-options='{"gravity":"left"}'
+  data-navigation-options='{"gravity":"left","label":"Left Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
@@ -243,7 +243,7 @@ The navigation slides in and pushes the page content aside.
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#push-right-handle"
   data-navigation-content="#push-content"
-  data-navigation-options='{"gravity":"right"}'
+  data-navigation-options='{"gravity":"right","label":"Right Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
@@ -331,7 +331,7 @@ The page content slides aside to reveal the navigation underneath.
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#reveal-left-handle"
   data-navigation-content="#reveal-content"
-  data-navigation-options='{"gravity":"left"}'
+  data-navigation-options='{"gravity":"left","label":"Left Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
@@ -341,7 +341,7 @@ The page content slides aside to reveal the navigation underneath.
 <nav class="demo_nav js-navigation"
   data-navigation-handle="#reveal-right-handle"
   data-navigation-content="#reveal-content"
-  data-navigation-options='{"gravity":"right"}'
+  data-navigation-options='{"gravity":"right","label":"Right Menu"}'
 >
     <a href="#">One</a>
     <a href="#">Two</a>
