@@ -54,6 +54,20 @@
 @fs-modal-button-color: #000;
 
 /**
+ * @type {number}
+ * @default 40px
+ * @description Close button size
+ */
+@fs-modal-button-size: 40px;
+
+/**
+ * @type {number}
+ * @default 30px
+ * @description Close button icon width
+ */
+@fs-modal-button-icon-size: 30px;
+
+/**
  * Locks background scrolling while a modal is open
  * @selector html:has(.fs-modal[open])
  */
@@ -98,6 +112,12 @@ html:has(.fs-modal[open]) {
   /** @property {color} --fs-modal-button-color - Close button icon color */
   --fs-modal-button-color: @fs-modal-button-color;
 
+  /** @property {length} --fs-modal-button-size - Close button size */
+  --fs-modal-button-size: @fs-modal-button-size;
+
+  /** @property {length} --fs-modal-button-icon-size - Close button icon width */
+  --fs-modal-button-icon-size: @fs-modal-button-icon-size;
+
   /**
    * Accessibility - Reduced Motion
    * Disables all animations when user prefers reduced motion
@@ -141,7 +161,10 @@ html:has(.fs-modal[open]) {
   //
 
   &,
-  & * {
+  &-container,
+  &-wrap,
+  &-frame,
+  &-close {
     box-sizing: border-box;
   }
 
@@ -210,8 +233,6 @@ html:has(.fs-modal[open]) {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    user-select: none;
   }
 
   /**
@@ -241,8 +262,8 @@ html:has(.fs-modal[open]) {
     align-items: center;
     justify-content: center;
 
-    height: 40px;
-    width: 40px;
+    height: var(--fs-modal-button-size);
+    width: var(--fs-modal-button-size);
 
     position: absolute;
     top: env(safe-area-inset-top, 0px);
@@ -258,7 +279,7 @@ html:has(.fs-modal[open]) {
     padding: 0;
 
     svg {
-      width: 30px;
+      width: var(--fs-modal-button-icon-size);
     }
   }
 }

@@ -29,6 +29,7 @@ Accessible lightbox for images, videos, and elements.
 * [Basic](#demo-basic)
 * [Gallery](#demo-gallery)
 * [Loop](#demo-loop)
+* [Zoom](#demo-zoom)
 * [Video](#demo-video)
 * [Inline Content & URLs](#demo-inline)
 
@@ -219,6 +220,73 @@ body {
 ```
 
 </figure>
+
+### Zoom {#demo-zoom}
+
+Images zoom once loaded: double-click or double-tap, pinch (or Ctrl + wheel), the zoom buttons, or the `+`, `-` and `0` keys. Drag, the wheel or the arrow keys pan a zoomed image. Set `zoomMax` to limit how far it goes, and use the `.fs-lightbox-zoomed` class to restyle the lightbox while zoomed (see [Zoom](#zoom)).
+
+<figure class="demo js-editor" markdown="1">
+
+```html
+<div class="demo_set">
+  <a href="https://spaceholder.dev/3200x1800/1.jpg" class="demo_thumb js-lightbox"
+    data-lightbox-gallery="zoom"
+    title="Maecenas sed diam eget risus varius blandit"
+  >
+    <img src="https://spaceholder.dev/400x300/1.jpg" alt="Maecenas sed diam eget risus varius blandit">
+  </a>
+  <a href="https://spaceholder.dev/3200x1800/2.jpg" class="demo_thumb js-lightbox"
+    data-lightbox-gallery="zoom"
+    title="Cras justo odio, dapibus ac facilisis in"
+  >
+    <img src="https://spaceholder.dev/400x300/2.jpg" alt="Cras justo odio, dapibus ac facilisis in">
+  </a>
+</div>
+```
+
+```js
+import { Lightbox, Utils } from 'formstone';
+
+Utils.ready(() => {
+  Lightbox.construct('.js-lightbox', {
+    zoomMax: 3,
+  });
+});
+```
+
+```css
+body {
+  padding: 5vh 5vw;
+}
+
+.demo_set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.demo_thumb {
+  box-sizing: border-box;
+  flex: 0 0 calc(33.333% - 14px);
+  border: var(--border-size) solid var(--color-black);
+  border-radius: var(--border-size);
+  overflow: hidden;
+}
+
+.demo_thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Solid backdrop while zoomed */
+.fs-lightbox-zoomed {
+  --fs-lightbox-overlay-bg: #000;
+}
+```
+
+</figure>
+
 
 ### Video {#demo-video}
 
@@ -696,6 +764,12 @@ CSS custom properties are used to modify default styles.
 | `--fs-lightbox-details-gap` | `10px` | Details area spacing |
 | `--fs-lightbox-button-background` | `rgba(0, 0, 0, 0.8)` | Control button background |
 | `--fs-lightbox-button-color` | `#fff` | Control button icon color |
+| `--fs-lightbox-button-size` | `40px` | Control button size |
+| `--fs-lightbox-button-icon-size` | `28px` | Zoom and next/previous button icon width |
+| `--fs-lightbox-close-icon-size` | `30px` | Close button icon width |
+| `--fs-lightbox-video-max-width` | `1200px` | Maximum video width |
+| `--fs-lightbox-image-min-width` | `200px` | Minimum image width |
+| `--fs-lightbox-embed-background` | `#000` | Background behind video and iframe embeds |
 
 Classes allow deeper customization and indicate the current state of a specific instance.
 

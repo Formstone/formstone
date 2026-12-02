@@ -1,4 +1,4 @@
-/*! formstone v2.4.1 [background.scss] 2026-12-02 | GPL-3.0 License | formstone.dev */
+/*! formstone v2.4.2 [background.scss] 2026-12-02 | GPL-3.0 License | formstone.dev */
 // Variables
 
 $fs-background-duration: 0.15s !default;
@@ -55,12 +55,6 @@ $fs-background-duration: 0.15s !default;
   .fs-background {
     --fs-background-duration: 0s;
   }
-}
-
-.fs-background,
-.fs-background-container,
-.fs-background-media {
-  transition: none;
 }
 
 .fs-background-container {

@@ -1,4 +1,4 @@
-/*! formstone v2.4.1 [index.css] 2026-12-02 | GPL-3.0 License | formstone.dev */
+/*! formstone v2.4.2 [index.css] 2026-12-02 | GPL-3.0 License | formstone.dev */
 .fs-background {
   --fs-background-duration: 0.15s;
   position: relative;
@@ -8,12 +8,6 @@
   .fs-background {
     --fs-background-duration: 0s;
   }
-}
-
-.fs-background,
-.fs-background-container,
-.fs-background-media {
-  transition: none;
 }
 
 .fs-background-container {
@@ -289,6 +283,12 @@ html:has(.fs-lightbox[open]) {
   --fs-lightbox-details-gap: 10px;
   --fs-lightbox-button-background: rgba(0, 0, 0, 0.8);
   --fs-lightbox-button-color: #fff;
+  --fs-lightbox-button-size: 40px;
+  --fs-lightbox-button-icon-size: 28px;
+  --fs-lightbox-close-icon-size: 30px;
+  --fs-lightbox-video-max-width: 1200px;
+  --fs-lightbox-image-min-width: 200px;
+  --fs-lightbox-embed-background: #000;
   height: 100vh;
   width: 100vw;
   max-height: 100vh;
@@ -322,7 +322,20 @@ html:has(.fs-lightbox[open]) {
 }
 
 .fs-lightbox,
-.fs-lightbox * {
+.fs-lightbox-container,
+.fs-lightbox-item,
+.fs-lightbox-wrap,
+.fs-lightbox-media,
+.fs-lightbox-video,
+.fs-lightbox-video iframe,
+.fs-lightbox-iframe,
+.fs-lightbox-iframe iframe,
+.fs-lightbox-element,
+.fs-lightbox-details,
+.fs-lightbox-close,
+.fs-lightbox-zoom,
+.fs-lightbox-control,
+.fs-lightbox-loading {
   box-sizing: border-box;
 }
 
@@ -360,11 +373,11 @@ html:has(.fs-lightbox[open]) {
   position: absolute;
   inset: 0;
   z-index: 1;
-  user-select: none;
 }
 
 .fs-lightbox-container.fs-lightbox-touching {
   cursor: grabbing;
+  user-select: none;
 }
 
 .fs-lightbox-item {
@@ -424,7 +437,8 @@ html:has(.fs-lightbox[open]) {
 }
 
 .fs-lightbox-media_video {
-  max-width: 1200px;
+  max-width: var(--fs-lightbox-video-max-width);
+  user-select: none;
   flex-grow: 1;
 }
 
@@ -435,7 +449,7 @@ html:has(.fs-lightbox[open]) {
 .fs-lightbox-media_image img {
   height: auto;
   width: auto;
-  min-width: 200px;
+  min-width: var(--fs-lightbox-image-min-width);
   max-height: 100%;
   max-width: 100%;
   border: none;
@@ -466,13 +480,13 @@ html:has(.fs-lightbox[open]) {
 .fs-lightbox-video iframe {
   aspect-ratio: 16 / 9;
   width: 100%;
-  background: #000;
+  background: var(--fs-lightbox-embed-background);
 }
 
 .fs-lightbox-iframe iframe {
   height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   width: calc(100vw - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-  background: #000;
+  background: var(--fs-lightbox-embed-background);
 }
 
 .fs-lightbox-element {
@@ -524,8 +538,8 @@ html:has(.fs-lightbox[open]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 40px;
+  height: var(--fs-lightbox-button-size);
+  width: var(--fs-lightbox-button-size);
   position: absolute;
   top: env(safe-area-inset-top, 0px);
   right: env(safe-area-inset-right, 0px);
@@ -539,7 +553,7 @@ html:has(.fs-lightbox[open]) {
 }
 
 .fs-lightbox-close svg {
-  width: 30px;
+  width: var(--fs-lightbox-close-icon-size);
 }
 
 .fs-lightbox:not(.fs-lightbox-zoomable) .fs-lightbox-zoom {
@@ -550,8 +564,8 @@ html:has(.fs-lightbox[open]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 40px;
+  height: var(--fs-lightbox-button-size);
+  width: var(--fs-lightbox-button-size);
   position: absolute;
   top: env(safe-area-inset-top, 0px);
   z-index: 2;
@@ -565,15 +579,15 @@ html:has(.fs-lightbox[open]) {
 }
 
 .fs-lightbox-zoom_in {
-  right: calc(env(safe-area-inset-right, 0px) + 40px);
+  right: calc(env(safe-area-inset-right, 0px) + var(--fs-lightbox-button-size));
 }
 
 .fs-lightbox-zoom_out {
-  right: calc(env(safe-area-inset-right, 0px) + 80px);
+  right: calc(env(safe-area-inset-right, 0px) + var(--fs-lightbox-button-size) * 2);
 }
 
 .fs-lightbox-zoom svg {
-  width: 28px;
+  width: var(--fs-lightbox-button-icon-size);
 }
 
 .fs-lightbox-zoom:not([aria-disabled="true"]) {
@@ -589,8 +603,8 @@ html:has(.fs-lightbox[open]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 40px;
+  height: var(--fs-lightbox-button-size);
+  width: var(--fs-lightbox-button-size);
   position: absolute;
   top: env(safe-area-inset-top, 0px);
   bottom: env(safe-area-inset-bottom, 0px);
@@ -620,7 +634,7 @@ html:has(.fs-lightbox[open]) {
 }
 
 .fs-lightbox-control svg {
-  width: 28px;
+  width: var(--fs-lightbox-button-icon-size);
 }
 
 .fs-lightbox-rtl .fs-lightbox-control svg {
@@ -684,6 +698,8 @@ html:has(.fs-modal[open]) {
   --fs-modal-container-bg: #fff;
   --fs-modal-button-background: #fff;
   --fs-modal-button-color: #000;
+  --fs-modal-button-size: 40px;
+  --fs-modal-button-icon-size: 30px;
   height: 100vh;
   width: 100vw;
   max-height: 100vh;
@@ -714,7 +730,10 @@ html:has(.fs-modal[open]) {
 }
 
 .fs-modal,
-.fs-modal * {
+.fs-modal-container,
+.fs-modal-wrap,
+.fs-modal-frame,
+.fs-modal-close {
   box-sizing: border-box;
 }
 
@@ -756,7 +775,6 @@ html:has(.fs-modal[open]) {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  user-select: none;
 }
 
 .fs-modal-wrap {
@@ -771,8 +789,8 @@ html:has(.fs-modal[open]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 40px;
+  height: var(--fs-modal-button-size);
+  width: var(--fs-modal-button-size);
   position: absolute;
   top: env(safe-area-inset-top, 0px);
   right: env(safe-area-inset-right, 0px);
@@ -786,17 +804,16 @@ html:has(.fs-modal[open]) {
 }
 
 .fs-modal-close svg {
-  width: 30px;
+  width: var(--fs-modal-button-icon-size);
 }
 
-.fs-navigation {
-  box-sizing: border-box;
-}
+.fs-navigation {}
 
 .fs-navigation,
 .fs-navigation-content {
   --fs-navigation-offscreen-background: #fff;
   --fs-navigation-offscreen-width: 80vw;
+  --fs-navigation-offscreen-height: calc(100vh + 60px);
   --fs-navigation-offscreen-zindex: 0;
   --fs-navigation-offscreen-duration: 0.2s;
   --fs-navigation-offscreen-timing: ease;
@@ -819,22 +836,20 @@ html:has(.fs-modal[open]) {
   display: none;
 }
 
-.fs-navigation-toggle-handle.fs-navigation-enabled {
-  width: 100%;
+.fs-navigation-handle.fs-navigation-enabled {
   cursor: pointer;
-  display: block;
 }
 
 .fs-navigation-push-nav.fs-navigation-enabled,
 .fs-navigation-reveal-nav.fs-navigation-enabled,
 .fs-navigation-overlay-nav.fs-navigation-enabled {
   width: var(--fs-navigation-offscreen-width);
-  height: calc(100vh + 60px);
+  height: var(--fs-navigation-offscreen-height);
   position: fixed;
   top: 0;
   background: var(--fs-navigation-offscreen-background);
-  display: block;
-  overflow-y: scroll;
+  box-sizing: border-box;
+  overflow-y: auto;
   visibility: hidden;
   overscroll-behavior: contain;
 }
@@ -891,12 +906,6 @@ html:has(.fs-modal[open]) {
   visibility: visible;
 }
 
-.fs-navigation-push-handle.fs-navigation-enabled,
-.fs-navigation-overlay-handle.fs-navigation-enabled {
-  cursor: pointer;
-  display: block;
-}
-
 .fs-navigation-overlay-content:before {
   width: 100%;
   height: 100%;
@@ -908,7 +917,7 @@ html:has(.fs-modal[open]) {
   content: '';
   display: block;
   opacity: 0;
-  overflow-y: scroll;
+  overflow-y: auto;
   overscroll-behavior: contain;
   transition: background var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing), opacity var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing), visibility var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing);
   visibility: hidden;
@@ -923,8 +932,6 @@ html:has(.fs-modal[open]) {
 .fs-navigation-push-content.fs-navigation-enabled {
   position: relative;
   z-index: var(--fs-navigation-push-content-zindex);
-  display: block;
-  transform: translate3d(0, 0, 0);
 }
 
 .fs-navigation-reveal-content.fs-navigation-animated,
@@ -946,17 +953,11 @@ html:has(.fs-modal[open]) {
 
 .fs-tabs-tab.fs-tabs-enabled,
 .fs-tabs-tab_mobile.fs-tabs-enabled {
-  box-sizing: border-box;
   cursor: pointer;
 }
 
-.fs-tabs-content.fs-tabs-enabled {
-  box-sizing: border-box;
+.fs-tabs-content.fs-tabs-enabled:not(.fs-tabs-active) {
   display: none;
-}
-
-.fs-tabs-content.fs-tabs-active {
-  display: block;
 }
 
 .fs-tabs-tab_mobile.fs-tabs-mobile {
@@ -964,12 +965,6 @@ html:has(.fs-modal[open]) {
 }
 
 .fs-tabs-tab.fs-tabs-mobile,
-.fs-tabs-tab_mobile,
-.fs-tabs-tab_mobile.fs-tabs-active {
+.fs-tabs-tab_mobile:not(.fs-tabs-mobile) {
   display: none;
-}
-
-.fs-tabs-tab_mobile.fs-tabs-mobile,
-.fs-tabs-tab_mobile.fs-tabs-mobile.fs-tabs-active {
-  display: block;
 }

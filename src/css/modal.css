@@ -1,4 +1,4 @@
-/*! formstone v2.4.1 [modal.css] 2026-12-02 | GPL-3.0 License | formstone.dev */
+/*! formstone v2.4.2 [modal.css] 2026-12-02 | GPL-3.0 License | formstone.dev */
 html:has(.fs-modal[open]) {
   overflow: hidden;
 }
@@ -10,6 +10,8 @@ html:has(.fs-modal[open]) {
   --fs-modal-container-bg: #fff;
   --fs-modal-button-background: #fff;
   --fs-modal-button-color: #000;
+  --fs-modal-button-size: 40px;
+  --fs-modal-button-icon-size: 30px;
   height: 100vh;
   width: 100vw;
   max-height: 100vh;
@@ -40,7 +42,10 @@ html:has(.fs-modal[open]) {
 }
 
 .fs-modal,
-.fs-modal * {
+.fs-modal-container,
+.fs-modal-wrap,
+.fs-modal-frame,
+.fs-modal-close {
   box-sizing: border-box;
 }
 
@@ -82,7 +87,6 @@ html:has(.fs-modal[open]) {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  user-select: none;
 }
 
 .fs-modal-wrap {
@@ -97,8 +101,8 @@ html:has(.fs-modal[open]) {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  width: 40px;
+  height: var(--fs-modal-button-size);
+  width: var(--fs-modal-button-size);
   position: absolute;
   top: env(safe-area-inset-top, 0px);
   right: env(safe-area-inset-right, 0px);
@@ -112,5 +116,5 @@ html:has(.fs-modal[open]) {
 }
 
 .fs-modal-close svg {
-  width: 30px;
+  width: var(--fs-modal-button-icon-size);
 }

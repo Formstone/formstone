@@ -31,6 +31,7 @@ Backgrounds are decorative: the media is rendered as CSS backgrounds and video l
 * [Image](#demo-image)
 * [Responsive](#demo-responsive)
 * [Video](#demo-video)
+* [Video Controls](#demo-video-controls)
 * [YouTube](#demo-youtube)
 
 </div>
@@ -172,6 +173,94 @@ Utils.ready(() => {
   line-height: 1;
   padding: 20px 30px;
   text-transform: uppercase;
+}
+```
+
+</figure>
+
+
+### Video Controls {#demo-video-controls}
+
+Add a play/pause button so visitors can stop moving video. Listen for `background:play` and `background:pause` to keep its label in sync with what the video is actually doing, including autoplay, which is skipped for visitors who prefer reduced motion.
+
+<figure class="demo js-editor" markdown="1">
+
+```html
+<div class="background js-background"
+data-background-options='{
+  "source": {
+    "webm": "//spaceholder.dev/video/video.webm",
+    "mp4": "//spaceholder.dev/video/video.mp4",
+    "ogg": "//spaceholder.dev/video/video.ogv",
+    "poster": "//spaceholder.dev/video/poster.jpg"
+  }
+}'>
+  <h1>Lorem Ipsum</h1>
+  <button type="button" class="background_toggle js-background_toggle">Play video</button>
+</div>
+```
+
+```js
+import { Background, Utils } from 'formstone';
+
+Utils.ready(() => {
+  let background = Utils.select('.js-background')[0];
+  let toggle = Utils.select('.js-background_toggle', background)[0];
+  let playing = false;
+
+  // Follow the video's real state, not the button's last click
+  Utils.on(background, 'background:play', () => {
+    playing = true;
+    toggle.textContent = 'Pause video';
+  });
+
+  Utils.on(background, 'background:pause', () => {
+    playing = false;
+    toggle.textContent = 'Play video';
+  });
+
+  Utils.on(toggle, 'click', () => {
+    if (playing) {
+      background.Background.pause();
+    } else {
+      background.Background.play();
+    }
+  });
+
+  Background.construct('.js-background');
+});
+```
+
+```css
+.background {
+  aspect-ratio: 16/9;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+}
+
+.background h1 {
+  z-index: 1;
+  color: white;
+  background: rgba(0, 0, 0, 0.7);
+  font-size: 40px;
+  line-height: 1;
+  padding: 20px 30px;
+  text-transform: uppercase;
+}
+
+.background_toggle {
+  background: var(--color-yellow);
+  border: var(--border-size) solid var(--color-black);
+  border-radius: var(--border-size);
+  bottom: 20px;
+  color: var(--color-black);
+  cursor: pointer;
+  font: inherit;
+  padding: 10px 20px;
+  position: absolute;
+  right: 20px;
+  z-index: 1;
 }
 ```
 

@@ -1,8 +1,9 @@
-/*! formstone v2.4.1 [navigation.scss] 2026-12-02 | GPL-3.0 License | formstone.dev */
+/*! formstone v2.4.2 [navigation.scss] 2026-12-02 | GPL-3.0 License | formstone.dev */
 // Variables
 
 $fs-navigation-offscreen-background: #fff !default;
 $fs-navigation-offscreen-width: 80vw !default;
+$fs-navigation-offscreen-height: calc(100vh + 60px) !default;
 $fs-navigation-offscreen-zindex: 0 !default;
 $fs-navigation-offscreen-duration: 0.2s !default;
 $fs-navigation-offscreen-timing: ease !default;
@@ -25,6 +26,11 @@ $fs-navigation-push-content-zindex: 1 !default;
  * Width of offscreen navigation panels
  * @type {length}
  * @default 80vw
+ */
+/**
+ * Height of offscreen navigation panels; the extra 60px covers mobile browser toolbars
+ * @type {length}
+ * @default calc(100vh + 60px)
  */
 /**
  * Base z-index for offscreen navigation
@@ -77,14 +83,13 @@ $fs-navigation-push-content-zindex: 1 !default;
  * @modifier .fs-navigation-animated - Applied when transitions are enabled
  */
 .fs-navigation {
-  box-sizing: border-box;
   /**
    * Hidden state for toggle navigation when closed
    * @selector .fs-navigation-toggle-nav.fs-navigation-enabled:not(.fs-navigation-open)
    */
   /**
-   * Handle styles for enabled toggle mode
-   * @selector .fs-navigation-toggle-handle.fs-navigation-enabled
+   * Handle styles for every enabled mode
+   * @selector .fs-navigation-handle.fs-navigation-enabled
    */
   /**
    * Base offscreen panel styles for push, reveal, and overlay modes
@@ -130,11 +135,6 @@ $fs-navigation-push-content-zindex: 1 !default;
    * @selector .fs-navigation-overlay-nav.fs-navigation-open
    */
   /**
-   * Handle styles for enabled push and overlay modes
-   * @selector .fs-navigation-push-handle.fs-navigation-enabled
-   * @selector .fs-navigation-overlay-handle.fs-navigation-enabled
-   */
-  /**
    * Overlay mode backdrop layer
    * @selector .fs-navigation-overlay-content:before
    */
@@ -176,6 +176,11 @@ $fs-navigation-push-content-zindex: 1 !default;
      * @type {length}
      */
   --fs-navigation-offscreen-width: #{$fs-navigation-offscreen-width};
+  /**
+     * Offscreen panel height
+     * @type {length}
+     */
+  --fs-navigation-offscreen-height: #{$fs-navigation-offscreen-height};
   /**
      * Offscreen panel z-index
      * @type {number}
@@ -230,22 +235,20 @@ $fs-navigation-push-content-zindex: 1 !default;
   display: none;
 }
 
-.fs-navigation-toggle-handle.fs-navigation-enabled {
-  width: 100%;
+.fs-navigation-handle.fs-navigation-enabled {
   cursor: pointer;
-  display: block;
 }
 
 .fs-navigation-push-nav.fs-navigation-enabled,
 .fs-navigation-reveal-nav.fs-navigation-enabled,
 .fs-navigation-overlay-nav.fs-navigation-enabled {
   width: var(--fs-navigation-offscreen-width);
-  height: calc(100vh + 60px);
+  height: var(--fs-navigation-offscreen-height);
   position: fixed;
   top: 0;
   background: var(--fs-navigation-offscreen-background);
-  display: block;
-  overflow-y: scroll;
+  box-sizing: border-box;
+  overflow-y: auto;
   visibility: hidden;
   overscroll-behavior: contain;
 }
@@ -302,12 +305,6 @@ $fs-navigation-push-content-zindex: 1 !default;
   visibility: visible;
 }
 
-.fs-navigation-push-handle.fs-navigation-enabled,
-.fs-navigation-overlay-handle.fs-navigation-enabled {
-  cursor: pointer;
-  display: block;
-}
-
 .fs-navigation-overlay-content:before {
   width: 100%;
   height: 100%;
@@ -319,7 +316,7 @@ $fs-navigation-push-content-zindex: 1 !default;
   content: '';
   display: block;
   opacity: 0;
-  overflow-y: scroll;
+  overflow-y: auto;
   overscroll-behavior: contain;
   transition: background var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing), opacity var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing), visibility var(--fs-navigation-offscreen-duration) var(--fs-navigation-offscreen-timing);
   visibility: hidden;
@@ -334,8 +331,6 @@ $fs-navigation-push-content-zindex: 1 !default;
 .fs-navigation-push-content.fs-navigation-enabled {
   position: relative;
   z-index: var(--fs-navigation-push-content-zindex);
-  display: block;
-  transform: translate3d(0, 0, 0);
 }
 
 .fs-navigation-reveal-content.fs-navigation-animated,

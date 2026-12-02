@@ -597,6 +597,7 @@ CSS custom properties are used to modify default styles. Set the `--fs-navigatio
 | -- | -- | -- |
 | `--fs-navigation-offscreen-background` | `#fff` | Offscreen menu background |
 | `--fs-navigation-offscreen-width` | `80vw` | Offscreen menu width |
+| `--fs-navigation-offscreen-height` | `calc(100vh + 60px)` | Offscreen menu height |
 | `--fs-navigation-offscreen-zindex` | `0` | Offscreen menu z-index |
 | `--fs-navigation-offscreen-duration` | `0.2s` | Offscreen transition duration |
 | `--fs-navigation-offscreen-timing` | `ease` | Offscreen transition timing |

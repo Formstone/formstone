@@ -265,6 +265,8 @@ CSS custom properties are used to modify default styles.
 | `--fs-modal-container-bg` | `#fff` | Content container background |
 | `--fs-modal-button-background` | `#fff` | Close button background |
 | `--fs-modal-button-color` | `#000` | Close button icon color |
+| `--fs-modal-button-size` | `40px` | Close button size |
+| `--fs-modal-button-icon-size` | `30px` | Close button icon width |
 
 Classes allow deeper customization and indicate the current state of a specific instance.
 
