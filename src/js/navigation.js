@@ -189,9 +189,11 @@ class Navigation {
 
       on(handle, 'swap:activate', this.listeners.open);
       on(handle, 'swap:deactivate', this.listeners.close);
-      on(handle, 'swap:enable', this.listeners.enable);
-      on(handle, 'swap:disable', this.listeners.disable);
     });
+
+    // Every linked swap fires enable/disable, so listen on the first handle only
+    on(this.handleEl[0], 'swap:enable', this.listeners.enable);
+    on(this.handleEl[0], 'swap:disable', this.listeners.disable);
 
     // Swap keeps aria-controls (with a generated id) and aria-expanded in step while enabled
     Swap.construct(`.${this.guidHandle}`, {
@@ -229,14 +231,15 @@ class Navigation {
       'data-swap-group'
     ]);
 
+    off(this.handleEl[0], 'swap:enable', this.listeners.enable);
+    off(this.handleEl[0], 'swap:disable', this.listeners.disable);
+
     iterate(this.handleEl, (handle) => {
       setAttr(handle, 'tabindex', getAttr(handle, 'data-navigation-tabindex') || false);
       removeAttr(handle, 'data-navigation-tabindex');
 
       off(handle, 'swap:activate', this.listeners.open);
       off(handle, 'swap:deactivate', this.listeners.close);
-      off(handle, 'swap:enable', this.listeners.enable);
-      off(handle, 'swap:disable', this.listeners.disable);
 
       handle.Swap.destroy();
     });
@@ -488,7 +491,14 @@ class Navigation {
    * @returns {void}
    */
   #hideFocusables() {
-    updateAttr(this.#getFocusables(), 'tabindex', '-1', 'navigation');
+    // Skip elements already hidden, so a repeat pass can't save -1 as the original. The key
+    // differs from the handles' data-navigation-tabindex, since a handle can sit inside the
+    // navigation
+    let focusables = Array.from(this.#getFocusables()).filter((el) => {
+      return isU(el.dataset.navigationHiddenTabindex);
+    });
+
+    updateAttr(focusables, 'tabindex', '-1', 'navigation-hidden');
   }
 
   /**
@@ -497,7 +507,9 @@ class Navigation {
    * @returns {void}
    */
   #showFocusables() {
-    restoreAttr(this.#getFocusables(), 'tabindex', 'navigation');
+    // Select by the saved value, not the focusables selector: hidden [tabindex] elements no longer
+    // match it, and elements without a saved value must keep their current tabindex
+    restoreAttr(select('[data-navigation-hidden-tabindex]', this.el), 'tabindex', 'navigation-hidden');
   }
 
   //

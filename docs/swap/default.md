@@ -624,6 +624,8 @@ Events are triggered on the target instance's element, unless otherwise stated.
 | `swap:enable` | Instance enabled |
 | `swap:disable` | Instance disabled |
 
+Linked instances (`data-swap-linked`) differ by event. `swap:activate` and `swap:deactivate` fire only for the instance that changed state, not for the linked instances that follow it. `swap:enable` and `swap:disable` fire for every linked instance, so listen on one linked element to handle them once.
+
 
 <hr class="divider">
 

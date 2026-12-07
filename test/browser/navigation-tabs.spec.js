@@ -13,6 +13,38 @@ test.describe('Navigation and Tabs', () => {
     expect(r.swapGroup.events).toEqual(['s1 activate', 's1 deactivate', 's2 activate']);
   });
 
+  test('a navigation with two handles restores its links\' tabindex when opened and disabled', async ({ page }) => {
+    let r = await phases(page, 'navigation-focusables.html');
+
+    let hidden = { tabindex: { close: '-1', l1: '-1', l2: '-1', custom: '-1' }, saved: 4 };
+    let shown = { tabindex: { close: '0', l1: null, l2: null, custom: '0' }, saved: 0 };
+
+    expect(r.errors).toEqual([]);
+    expect(r.enabledClosed).toEqual(hidden);
+    expect(r.enabledOpen).toEqual(shown);
+    expect(r.enabledReclosed).toEqual(hidden);
+    expect(r.disabled).toEqual(shown);
+    expect(r.reenabledClosed).toEqual(hidden);
+    expect(r.reenabledOpen).toEqual(shown);
+    expect(r.reenabledReclosed).toEqual(hidden);
+    expect(r.destroyed).toEqual({ tabindex: { close: null, l1: null, l2: null, custom: '0' }, saved: 0 });
+  });
+
+  test('a navigation with two handles keeps its links reachable by Tab', async ({ page }) => {
+    await ready(page, 'navigation-focusables.html', { width: 500, height: 800 });
+    await page.evaluate(() => window.T.setup());
+    await page.waitForFunction(() => document.activeElement.id === 'close');
+
+    let order = [];
+
+    for (let i = 0; i < 3; i++) {
+      await page.keyboard.press('Tab');
+      order.push(await page.evaluate(() => document.activeElement.id));
+    }
+
+    expect(order).toEqual(['l1', 'l2', 'custom']);
+  });
+
   test('H10: the URL hash selects its tab', async ({ page }) => {
     let r = await result(page, 'tabs-h10-hash.html#p2');
 

@@ -2,6 +2,10 @@
 
 <!-- -->
 
+### 2.4.3
+
+* Fixed issue with Navigation accessibility and multiple handles
+
 ### 2.4.2
 
 * Removed overly-opinionated styles

@@ -1,0 +1,46 @@
+<!doctype html><html><meta charset="utf-8"><body>
+<button id="menu" class="js-nav-handle" type="button">Menu</button>
+<nav id="nav" data-navigation-handle=".js-nav-handle" data-navigation-content="#main">
+  <button id="close" class="js-nav-handle" type="button">Close</button>
+  <a id="l1" href="#1">Link 1</a>
+  <a id="l2" href="#2">Link 2</a>
+  <div id="custom" tabindex="0">Custom focusable</div>
+</nav>
+<div id="main">Page content</div>
+<script type="module">
+import { Navigation } from '/src/js/index.js';
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+const $ = (s) => document.querySelector(s);
+const r = {}; const errors = [];
+addEventListener('error', (e) => errors.push(e.message));
+const state = () => ({
+  tabindex: Object.fromEntries(['close', 'l1', 'l2', 'custom'].map((id) => [id, $('#' + id).getAttribute('tabindex')])),
+  saved: document.querySelectorAll('#nav [data-navigation-hidden-tabindex]').length
+});
+const cycle = async (key) => {
+  r[key + 'Closed'] = state();
+  $('#nav').Navigation.open(); await wait(80);
+  r[key + 'Open'] = state();
+  $('#nav').Navigation.close(); await wait(80);
+  r[key + 'Reclosed'] = state();
+};
+window.T = {
+  // Two linked handles fire swap:enable / swap:disable twice
+  async setup() {
+    Navigation.construct('#nav', { type: 'overlay', maxWidth: 740 });
+    await cycle('enabled');
+    $('#nav').Navigation.open(); await wait(80);
+  },
+  // Disabled while open
+  async wide() { await wait(80); r.disabled = state(); },
+  async narrow() {
+    await wait(80);
+    await cycle('reenabled');
+    $('#nav').Navigation.destroy();
+    r.destroyed = state();
+    r.errors = errors;
+    return JSON.stringify(r);
+  }
+};
+window.T_READY = true;
+</script></body></html>
